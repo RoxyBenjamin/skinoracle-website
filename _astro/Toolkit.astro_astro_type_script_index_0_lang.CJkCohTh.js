@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/toolkit.BHPgXsia.js","_astro/toolkit.B2360Fw8.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./when-near.CzF2ED16.js";import{t}from"./preload-helper.C_TS3VOc.js";e(`[data-toolkit]`,()=>t(()=>import(`./toolkit.BHPgXsia.js`),__vite__mapDeps([0,1])));
