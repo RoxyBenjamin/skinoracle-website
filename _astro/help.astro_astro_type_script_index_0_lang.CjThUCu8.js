@@ -1,0 +1,1 @@
+import{t as e}from"./feedback-form.D9qnZ16n.js";import{o as t,s as n}from"./public-api.Bf4YP2sR.js";import{t as r}from"./turnstile-load.BP7ns5Wn.js";r();var i=document.querySelector(`form[data-feedback="public"]`);if(i){let r=t(i);e(i,{demo:!r.base,send:async e=>(await n(r)).sendSupport(e)})}

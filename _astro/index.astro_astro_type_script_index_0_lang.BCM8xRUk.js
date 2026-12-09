@@ -1,0 +1,1 @@
+import"./store-tap-note.Bx9y-gzb.js";import"./favorites.BM7mJUP_.js";

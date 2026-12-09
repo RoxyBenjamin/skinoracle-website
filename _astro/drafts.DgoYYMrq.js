@@ -1,0 +1,1 @@
+function e(e,t){return(e===`production`||e===`staging`)&&t!==`1`}var t=e(`production`,void 0),n=`Live prices are coming soon: we’re connecting stores’ official price feeds. Nothing here is a guess.`;export{n,t};
