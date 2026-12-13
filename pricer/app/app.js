@@ -216,6 +216,11 @@ async function runScan() {
     }
     setProgress(12, "Reading the barcode");
     const bc = await readBarcode([work.barcode, work.ingredients, work.front]);
+    // 13 Dec 2026 (SO Pricer speed; Founder direction (Roxanne Haberland), 12 Dec 2026: "Pricer should be as fast a Google
+    // search"): the barcode is checked against SkinOracle's database RIGHT AWAY, while the photos are still being cut
+    // out. A product we already know answers in about a second and the slow store search is skipped.
+    const quickGtin = bc && /^\d{8}$|^\d{12,14}$/.test(bc.text) ? bc.text : null;
+    const quickPromise = quickGtin ? callBackend({ scanId, photos: {}, gtin: quickGtin, area: null, boughtAt: null, quick: true }).catch(() => null) : Promise.resolve(null);
 
     // ---- 3. cut-outs on the phone (founder rule, 14 Nov 2026: product photos are always the cut-out) ----
     const cut = {};
@@ -250,10 +255,16 @@ async function runScan() {
       backendError = "We couldn't read this photo. Please try again in good light, with the label filling the frame.";
     } else {
       pending = { scanId, photos, readOnly, gtin, area: await areaPromise, boughtAt };
-      setProgress(70, gtin ? `Barcode ${gtin} found. Finding prices at the stores (up to 30 seconds)` : "Finding prices at the stores (up to 30 seconds)");
-      const tick = setInterval(() => { const w = parseFloat($("work-bar").style.width); if (w < 94) setProgress(w + 1); }, 900);
-      try { answer = await callBackend(pending); } catch (e) { backendError = e.message || String(e); }
-      clearInterval(tick);
+      // 13 Dec 2026: a product the quick barcode check already found is answered from SkinOracle's database.
+      const quick = await quickPromise;
+      if (quick && quick.found && quick.product) {
+        answer = quick;
+      } else {
+        setProgress(70, gtin ? `Barcode ${gtin} found. Finding prices at the stores (up to 30 seconds)` : "Finding prices at the stores (up to 30 seconds)");
+        const tick = setInterval(() => { const w = parseFloat($("work-bar").style.width); if (w < 94) setProgress(w + 1); }, 900);
+        try { answer = await callBackend(pending); } catch (e) { backendError = e.message || String(e); }
+        clearInterval(tick);
+      }
     }
 
     // ---- 5. finish: files named after the product, kept in My scans ----
@@ -319,8 +330,9 @@ const ERROR_WORDS = {
 };
 
 /** Calls the pricer Edge Function (or a canned answer in ?demo=1 mode). */
-async function callBackend({ scanId, photos, readOnly = [], gtin, area, boughtAt }) {
-  if (CONFIG.demo) return demoAnswer(gtin);
+async function callBackend({ scanId, photos, readOnly = [], gtin, area, boughtAt, quick = false }) {
+  // 13 Dec 2026: the demo has no database, so its quick check always says "not found" (the full demo scan follows).
+  if (CONFIG.demo) return quick ? { status: "ok", found: false } : demoAnswer(gtin);
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 95_000);
   try {
@@ -330,7 +342,8 @@ async function callBackend({ scanId, photos, readOnly = [], gtin, area, boughtAt
       credentials: "omit",
       referrerPolicy: "no-referrer",
       headers: { "content-type": "application/json", apikey: CONFIG.supabasePublishableKey },
-      body: JSON.stringify({ scan_id: scanId, app_version: CONFIG.version, platform: PLATFORM, gtin, photos, read_only: readOnly, area, bought_at: boughtAt }),
+      // 13 Dec 2026: `quick` = the barcode-only database check (no photos, nothing saved on the server).
+      body: JSON.stringify({ scan_id: scanId, app_version: CONFIG.version, platform: PLATFORM, gtin, photos, read_only: readOnly, area, bought_at: boughtAt, ...(quick ? { quick: true } : {}) }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(ERROR_WORDS[data.error] || "Something went wrong finding prices. Please try again.");

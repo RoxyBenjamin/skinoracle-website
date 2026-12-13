@@ -10,7 +10,7 @@
 
 export const CONFIG = {
   /** Shown in the app footer and sent with each scan. Bump on every release. */
-  version: "1.1.3",
+  version: "1.2.0",
 
   /** SkinOracle's Supabase project (same one the website and iPhone app use). */
   supabaseUrl: "https://afmbniyyipzcpgwzhgve.supabase.co",

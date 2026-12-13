@@ -1,5 +1,5 @@
 // =============================================================================
-// SkinOracle™ Product Pricer — install page behaviour (pricer v1.1.3)
+// SkinOracle™ Product Pricer — install page behaviour (pricer v1.2.0)
 // Owner, founder, author, designer and architect: Roxanne Benjamin (also Roxy Benjamin; maiden name Roxanne
 // Haberland). All hers, no one else's. © 2026 Roxanne Benjamin. See OWNERSHIP.md.
 //

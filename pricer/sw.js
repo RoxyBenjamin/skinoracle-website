@@ -13,7 +13,7 @@
 //
 // RELEASE RULE: CACHE carries the Pricer's version (config.js); bump both on every release so phones re-download.
 // =============================================================================
-const CACHE = "pricer-v1.1.3";
+const CACHE = "pricer-v1.2.0";
 const PRECACHE = [
   "/pricer/", "/pricer/app/", "/pricer/assets/styles.css",
   "/pricer/config.js", "/pricer/manifest.webmanifest",
