@@ -1,0 +1,1 @@
+function e(e=window){try{return e.top!==e.self}catch{return!0}}function t(t=window,n=typeof document>`u`?null:document.documentElement){return e(t)?(n&&(n.style.display=`none`),!0):!1}export{t};
