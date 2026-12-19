@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/price-game.C_VPuShj.js","_astro/prices.C7x1TKzH.js","_astro/fees.D2jwgiAi.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./when-near.CzF2ED16.js";import{t}from"./preload-helper.C_TS3VOc.js";e(`[data-price-game]`,()=>Promise.all([t(()=>import(`./price-game.C_VPuShj.js`),__vite__mapDeps([0,1,2])),t(()=>import(`./compare-own.BHxs7fUy.js`),[])]));
