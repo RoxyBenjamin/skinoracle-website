@@ -1,0 +1,1 @@
+function e(e){if(typeof e!=`string`||e.length>2e3||!/^https:\/\//i.test(e)||/[\s\\<>"]/.test(e))return``;try{let t=new URL(e);return t.protocol===`https:`&&!t.username&&!t.password&&t.hostname?e:``}catch{return``}}export{e as t};
