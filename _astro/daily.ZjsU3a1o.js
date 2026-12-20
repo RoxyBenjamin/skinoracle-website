@@ -1,0 +1,1 @@
+function e(e){return Math.floor(Date.UTC(e.getFullYear(),e.getMonth(),e.getDate())/864e5)}function t(t,n,r=0){return t.length?t[((e(n)+r)%t.length+t.length)%t.length]:null}export{t as n,e as t};
